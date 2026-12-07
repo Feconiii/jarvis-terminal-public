@@ -1,0 +1,15 @@
+# $0/keyless. No streamlit (HTML dashboard), no anthropic (advisor = Claude Code skills).
+yfinance>=1.5.1
+pandas>=2.0.0
+numpy>=1.26.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+pyarrow>=16.0.0
+pyyaml>=6.0.1
+lxml>=5.2.0
+vaderSentiment>=3.3.2   # offline news-sentiment lexicon (keyless, no model download)
+
+# Cockpit connector — MCP server that exposes the terminal to Claude Desktop
+mcp>=1.27.0

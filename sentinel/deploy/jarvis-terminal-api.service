@@ -1,0 +1,21 @@
+[Unit]
+Description=Jarvis Terminal direct API (localhost:8788; Tailscale Funnel publishes it on :443)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel
+Environment=PYTHONUTF8=1
+Environment=JARVIS_API_HOST=127.0.0.1
+Environment=JARVIS_API_PORT=8788
+ExecStart=/opt/jarvis-sentinel/venv/bin/python3 terminal_api.py
+Restart=always
+RestartSec=10
+MemoryMax=256M
+StandardOutput=append:/opt/jarvis-sentinel/logs/api.service.log
+StandardError=append:/opt/jarvis-sentinel/logs/api.service.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Jarvis Sentinel collector + risk engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel
+Environment=SENTINEL_RUNTIME=/opt/jarvis-sentinel/runtime
+EnvironmentFile=-/etc/jarvis-sentinel.env
+ExecStart=/opt/jarvis-sentinel/venv/bin/python3 -m sentinel.main
+Restart=always
+RestartSec=30
+MemoryMax=512M
+StandardOutput=append:/opt/jarvis-sentinel/runtime/sentinel.log
+StandardError=append:/opt/jarvis-sentinel/runtime/sentinel.log
+
+[Install]
+WantedBy=multi-user.target

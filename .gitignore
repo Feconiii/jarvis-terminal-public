@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+
+# Jarvis data & cache (large/sensitive)
+cache/jarvis.db
+# SQLite sidecars. These were once COMMITTED, and because the droplet's own writes modify them,
+# every `git pull` there aborted with "commit your changes before you merge" — silently pinning
+# the droplet at 2026-07-25 for two weeks while local pushes appeared to succeed. A deploy that
+# cannot fail loudly is a deploy that fails quietly.
+cache/*.db
+cache/*.db-shm
+cache/*.db-wal
+cache/*.json
+cache/*.txt
+cache/*.py
+jarvis.db
+
+# Sentinel droplet payload — positions and stops. This travels to the droplet over SSH
+# (sentinel/deploy/push_portfolio.sh), never through the repo. Untracked until 2026-08-08 only
+# because nothing had written here yet; schema v2 added his calls/stops to the payload, which
+# made an un-ignored runtime/ a real disclosure risk on the next `git add -A`.
+runtime/
+
+# Generated briefs — contain dollar figures
+output/market_brief_*.txt
+
+# Logs
+*.log
+
+# OS / editor / sync junk
+.DS_Store
+Thumbs.db
+*.fuse_hidden*
+*.bak
+
+# Keep cache folder structure but not data
+!cache/.gitkeep
+
+# Generated dashboard build artifacts (rebuilt every refresh)
+output/
+*.bak-*
+
+# Personal investor profile — local only, never push (synced to cloud via portfolio payload later)
+cache/user_profile.md
+
+# Droplet-local Sentinel config (alert topic) — never commit
+sentinel/sentinel.toml
+
+# terminal host private key (book courier) — never in git
+cache/*.key
+cache/*.lock

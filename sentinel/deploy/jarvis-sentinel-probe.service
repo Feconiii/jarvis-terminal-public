@@ -1,0 +1,19 @@
+[Unit]
+Description=Jarvis Sentinel data-source feasibility probe
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel/sentinel
+Environment=SENTINEL_RUNTIME=/opt/jarvis-sentinel/runtime
+ExecStart=/opt/jarvis-sentinel/venv/bin/python3 /opt/jarvis-sentinel/sentinel/probe.py
+Restart=always
+RestartSec=30
+MemoryMax=512M
+StandardOutput=append:/opt/jarvis-sentinel/runtime/probe.log
+StandardError=append:/opt/jarvis-sentinel/runtime/probe.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Jarvis Terminal refresh: weekdays after the close (twice), Saturday morning full
+
+[Timer]
+# 17:30 ET = the daily bars have settled; 21:00 ET catches late corrections and the evening
+# fundamentals/news. Saturday 06:00 ET is the --full weekly run (see the .service).
+OnCalendar=Mon..Fri 17:30 America/New_York
+OnCalendar=Mon..Fri 21:00 America/New_York
+OnCalendar=Sat 06:00 America/New_York
+# If the droplet was down at the scheduled time, run as soon as it is back (the laptop had
+# StartWhenAvailable for the same reason).
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

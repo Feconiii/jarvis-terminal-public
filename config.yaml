@@ -1,0 +1,80 @@
+# ── Universe ───────────────────────────────────────────────
+universe:
+  mode: SP1500         # SP1500 (500+mid400+small600) | SP500 | SP100 | custom
+  benchmarks: [SPY, QQQ, IWM, DIA, "^VIX", TLT, HYG]
+  sector_etfs: [XLK, XLF, XLV, XLE, XLI, XLC, XLY, XLP, XLB, XLRE, XLU]
+  # Names that stop pricing drop out on their own after 5 failed refreshes (data/price_health.py,
+  # 2026-11-12) and come back the first time they price again. No hand-kept list.
+
+# ── Scoring ────────────────────────────────────────────────
+scoring:
+  weights:
+    momentum:      0.30
+    growth:        0.20
+    revisions:     0.15
+    quality:       0.15
+    value:         0.05   # kept ABOVE sentiment (more trusted)
+    institutional: 0.05
+    short:         0.05   # kept ABOVE sentiment (more trusted)
+    sentiment:     0.04   # news-tone factor (soft, light); from value + insider
+    insider:       0.01
+  # OFF since 2026-09-08. The VIX-conditional block below is FACTOR TIMING, which this
+  # project measured at +0.03%/mo over static weights (noise) and rejected -- see
+  # RESEARCH_STOCKPICKING sections 1.5, 5 and 11.2. Live, it ran momentum (the only
+  # factor with measured evidence) at 0.360 when VIX < 15 and 0.160 when VIX > 25, so it
+  # more than HALVED the evidenced factor exactly when the tape was stressed, and swapped
+  # 8 of the top 20 on a VIX print alone. Set true to re-enable; the block is kept so the
+  # refusal stays visible rather than being deleted and forgotten.
+  regime_weights_enabled: false
+  regime_weights:
+    low_vol:    # VIX < 15 — lean harder into momentum when calm
+      momentum: 0.36
+      value:    0.06
+    high_vol:   # VIX > 25 — defensive tilt
+      quality:  0.26
+      value:    0.16
+      momentum: 0.16
+  long_quintile:  80   # composite >= 80 = LONG candidate
+  short_quintile: 20   # composite <= 20 = SHORT/PUT candidate
+  top_candidates: 10
+
+# ── Portfolio ──────────────────────────────────────────────
+portfolio:
+  num_longs:        20
+  num_shorts:       10
+  max_position_pct: 10.0
+  max_sector_pct:   30.0
+  turnover_budget:  0.30
+
+# ── Risk ───────────────────────────────────────────────────
+risk:
+  circuit_breakers:
+    daily_loss_1:     1.5    # SIZE_DOWN 30%
+    daily_loss_2:     2.5    # CLOSE_ALL_TODAY
+    weekly_loss:      4.0    # SIZE_DOWN 30%
+    max_drawdown:     8.0    # KILL_SWITCH
+    single_pos_nav:   3.0    # force close immediately
+  tail_risk:
+    vix_reduce_20:   25
+    vix_reduce_50:   35
+  correlation_threshold: 0.80
+
+# ── Analysis ───────────────────────────────────────────────
+analysis:
+  model:           claude-sonnet-4-6
+  max_tokens:      2048
+  cost_ceiling:    25.00   # USD per run, hard stop
+  cache_ttl_days:  30
+  insider_days:    180
+
+# ── Dashboard ──────────────────────────────────────────────
+dashboard:
+  refresh_interval: 300   # seconds (5 min during market hours)
+  theme:
+    bg:        "#0b0e17"
+    card:      "#131827"
+    accent:    "#6366f1"
+    long_col:  "#10b981"
+    short_col: "#f43f5e"
+    text:      "#e2e8f0"
+    muted:     "#64748b"

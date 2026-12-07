@@ -1,0 +1,20 @@
+[Unit]
+Description=Jarvis Terminal daily refresh (data -> scoring -> dashboard -> phone snapshot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel
+Environment=PYTHONUTF8=1
+EnvironmentFile=-/etc/jarvis-sentinel.env
+# Saturday = --full (every data step forced: SEC fundamentals, 13F, insider, estimates).
+ExecStart=/bin/bash -c 'if [ "$(date +%%u)" = 6 ]; then exec ./run_daily.sh --full; else exec ./run_daily.sh; fi'
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=idle
+# Soft cap: the kernel reclaims (swap) above this rather than killing; the measured peak is ~290 MB.
+MemoryHigh=600M
+StandardOutput=append:/opt/jarvis-sentinel/logs/refresh.service.log
+StandardError=append:/opt/jarvis-sentinel/logs/refresh.service.log

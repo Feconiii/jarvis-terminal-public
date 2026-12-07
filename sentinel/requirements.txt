@@ -1,0 +1,2 @@
+yfinance>=0.2.50
+curl_cffi>=0.7

@@ -1,0 +1,21 @@
+[Unit]
+Description=Jarvis Terminal web (localhost only; Tailscale Serve exposes it to his devices over HTTPS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel
+Environment=PYTHONUTF8=1
+Environment=JARVIS_WEB_HOST=127.0.0.1
+Environment=JARVIS_WEB_PORT=8787
+ExecStart=/opt/jarvis-sentinel/venv/bin/python3 terminal_web.py
+Restart=always
+RestartSec=10
+MemoryMax=128M
+StandardOutput=append:/opt/jarvis-sentinel/logs/web.service.log
+StandardError=append:/opt/jarvis-sentinel/logs/web.service.log
+
+[Install]
+WantedBy=multi-user.target

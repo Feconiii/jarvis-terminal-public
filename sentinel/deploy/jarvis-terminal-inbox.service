@@ -1,0 +1,16 @@
+[Unit]
+Description=Jarvis Terminal inbox tick (apply calls queued from the phone/laptop, republish if any)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jarvis
+WorkingDirectory=/opt/jarvis-sentinel
+Environment=PYTHONUTF8=1
+EnvironmentFile=-/etc/jarvis-sentinel.env
+ExecStart=/opt/jarvis-sentinel/inbox_tick.sh
+TimeoutStartSec=20m
+Nice=10
+StandardOutput=append:/opt/jarvis-sentinel/logs/inbox.service.log
+StandardError=append:/opt/jarvis-sentinel/logs/inbox.service.log
